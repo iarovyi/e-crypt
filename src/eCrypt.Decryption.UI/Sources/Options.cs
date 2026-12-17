@@ -33,11 +33,11 @@
                     helpText.Copyright = "Self extractor will decrypt encrypted data based on provided PGP private key.";
                     helpText.AddPreOptionsLine("Please read options:");
                     helpText.AddPostOptionsLine("Examples:");
-                    helpText.AddPostOptionsLine("{Environment.NewLine}");
+                    helpText.AddPostOptionsLine(Environment.NewLine);
                     helpText.AddPostOptionsLine(@"
 Example 1:
 Extract encrypted data to provided destination folder using provided private PGP key file path.
-...eVision.exe --key-path=""C:\Keys\pub-key-file.asc""--destination-path=""C:\Decrypted Package\""
+...eVision.exe --key-path=""C:\Keys\private-key-file.asc"" --destination-path=""C:\Decrypted Package\""
 ");
                     helpText.AddPostOptionsLine(Environment.NewLine);
                 });
@@ -102,12 +102,12 @@ Extract encrypted data to provided destination folder using provided private PGP
 
             if (PrivateKeyPath != null && !File.Exists(PrivateKeyPath))
             {
-                errors.Add("Private key file doesn't exists: " + PrivateKeyPath);
+                errors.Add("Private key file doesn't exist: " + PrivateKeyPath);
             }
 
             if (DestinationPath != null && !Directory.Exists(DestinationPath))
             {
-                errors.Add("Destination directory doesn't exists: " + DestinationPath);
+                errors.Add("Destination directory doesn't exist: " + DestinationPath);
             }
 
             return errors.Any() ? string.Join(Environment.NewLine, errors) : null;
